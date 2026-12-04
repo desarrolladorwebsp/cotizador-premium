@@ -13,6 +13,7 @@ Archivos del motor que se retiraron de esta app quedan en `cotizadorVirtual/_arc
 |------|----------------|
 | `/` | Landing marketing |
 | `/politica-privacidad` | Política de privacidad |
+| `POST /formularios/asesoria` | Envío de la solicitud de asesoría desde la landing |
 | `/inicio` | Redirect 301 → `/` |
 | `/cotizador` y `/cotizador/*` | Redirect → `https://isaprespremium.cl/cotizador…` |
 | `/embed/*`, `/api/*`, `/isapres/*` | Redirect → motor |
@@ -26,6 +27,8 @@ npm install
 # `.env.local`: NEXT_PUBLIC_ENGINE_APP_URL=http://localhost:3000 (isapresPremium)
 npm run dev   # :3001
 ```
+
+El formulario usa `RESEND_ASESORIA_API_KEY` para los correos y `COTIZADOR_PUBLIC_API_SECRET` para el registro en el CRM.
 
 CTAs y widget apuntan a `NEXT_PUBLIC_ENGINE_APP_URL` / `https://isaprespremium.cl`.
 

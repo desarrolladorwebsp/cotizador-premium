@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import {
   ASESORIA_STEPS,
   CARGAS_MEDICAS_OPTIONS,
@@ -116,11 +116,13 @@ export function LandingAsesoriaSection() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const submissionId = useRef<string | null>(null);
 
   function updateField<K extends keyof AsesoriaFormData>(
     key: K,
     value: AsesoriaFormData[K],
   ) {
+    submissionId.current = null;
     setForm((prev) => ({ ...prev, [key]: value }));
     if (errors[key]) {
       setErrors((prev) => {
@@ -160,14 +162,17 @@ export function LandingAsesoriaSection() {
     setSubmitError(null);
 
     try {
-      const response = await fetch("/api/leads", {
+      submissionId.current ??= crypto.randomUUID();
+      const response = await fetch("/formularios/asesoria", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": submissionId.current,
+        },
         body: JSON.stringify(form),
       });
       const payload = (await response.json().catch(() => null)) as {
         ok?: boolean;
-        registered?: boolean;
         error?: string;
       } | null;
 
@@ -178,6 +183,7 @@ export function LandingAsesoriaSection() {
         );
       }
 
+      submissionId.current = null;
       setSubmitted(true);
       setForm(INITIAL_ASESORIA_FORM);
       setStep(1);
