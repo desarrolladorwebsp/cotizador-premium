@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import {
   CARGAS_MEDICAS_OPTIONS,
-  CONTACTO_OPTIONS,
   MOTIVO_OPTIONS,
   PREVISION_OPTIONS,
   REGIONES_CHILE,
@@ -212,8 +211,8 @@ export async function POST(request: Request) {
       fullName: lead.nombreCompleto,
       email: lead.correo,
       phone: lead.celular,
+      preferredContact: lead.preferenciaContacto,
       details: [
-        ["Preferencia de contacto", selectedLabel(CONTACTO_OPTIONS, lead.preferenciaContacto)],
         ["Región", selectedLabel(REGIONES_CHILE, lead.regionResidencia)],
         ["Edad", lead.edad],
         ["Previsión actual", selectedLabel(PREVISION_OPTIONS, lead.previsionActual)],
